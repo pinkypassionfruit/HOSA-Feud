@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <link rel="icon" href="data:,">
+  <title>HOSA Feud — Medical Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="HOSA Feud home">
+      <span class="brand-mark" aria-hidden="true"><span>+</span></span>
+      <span class="brand-copy"><strong>HOSA <b>FEUD</b></strong><small>MEDICAL EDITION <i>•</i> LIVE GAME SYSTEM</small></span>
+    </a>
+    <div class="system-status"><span class="status-dot"></span><span id="headerStatus">SYSTEM READY</span><span class="status-divider"></span><span>LOCAL MODE</span></div>
+  </header>
+
+  <main id="app" class="app-shell">
+    <section id="setupScreen" class="screen">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> HOSA EVENT CONTROL</div>
+          <h1>Think fast.<br><em>Stay healthy.</em></h1>
+          <p>Bring your teams together for a high-energy showdown of medical knowledge, quick thinking, and a little friendly competition.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="scan-ring ring-one"></div><div class="scan-ring ring-two"></div>
+          <div class="cross-large">+</div><div class="art-label label-a">VITALS <b>OPTIMAL</b></div>
+          <div class="art-label label-b">LIVE SIGNAL <span>•••</span></div>
+          <svg class="ecg" viewBox="0 0 540 100" preserveAspectRatio="none"><path d="M0 54h124l16-1 16-2 12 3h42l18-1 12-4 14 8 15-2 13-38 15 71 16-38 13 3h38l15-1 14 2h137"/></svg>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <section class="panel setup-panel">
+          <div class="panel-heading">
+            <div><span class="section-index">01 / MATCH SETUP</span><h2>Configure your game</h2></div>
+            <span class="heading-icon">✳</span>
+          </div>
+          <div class="settings-grid">
+            <label class="field"><span>NUMBER OF TEAMS</span><div class="number-control"><button type="button" class="stepper" data-step="teams" data-delta="-1" aria-label="Fewer teams">−</button><input id="teamCount" type="number" min="2" max="8" value="2"><button type="button" class="stepper" data-step="teams" data-delta="1" aria-label="More teams">+</button></div><small>2–8 teams · traditional two-team play by default</small></label>
+            <label class="field"><span>NUMBER OF ROUNDS</span><div class="number-control"><button type="button" class="stepper" data-step="rounds" data-delta="-1" aria-label="Fewer rounds">−</button><input id="roundCount" type="number" min="1" max="20" value="3"><button type="button" class="stepper" data-step="rounds" data-delta="1" aria-label="More rounds">+</button></div><small>One question is used per round</small></label>
+          </div>
+          <div class="team-setup-heading"><div><span class="section-index">TEAM ROSTER</span><h3>Who’s playing?</h3></div><span class="muted" id="teamRosterHint">2 teams</span></div>
+          <div id="teamFields" class="team-fields"></div>
+          <div class="options-row">
+            <label class="toggle-option"><input id="timerEnabled" type="checkbox"><span class="toggle-ui"></span><span><b>Round timer</b><small>Countdown per turn</small></span></label>
+            <label class="timer-setting"><span>SECONDS</span><input id="timerSeconds" type="number" min="10" max="600" value="30" disabled></label>
+            <label class="toggle-option fast-toggle"><input id="fastMoneyEnabled" type="checkbox" checked><span class="toggle-ui"></span><span><b>Fast Money</b><small>Bonus round after finals</small></span></label>
+          </div>
+        </section>
+
+        <section class="panel question-panel">
+          <div class="panel-heading">
+            <div><span class="section-index">02 / QUESTION BANK</span><h2>Build your board</h2></div>
+            <button type="button" id="addQuestionBtn" class="button button-quiet"><span>＋</span> Add question</button>
+          </div>
+          <p class="panel-intro">Create your own questions and answers. Each answer can have its own score; nothing is locked or pre-filled.</p>
+          <div id="questionList" class="question-list"></div>
+          <div class="question-footer"><span id="questionCountLabel">0 QUESTIONS SAVED</span><span>Questions stay on this device</span></div>
+        </section>
+      </div>
+      <div class="setup-footer"><span class="keyboard-hint"><kbd>?</kbd> Host controls available during gameplay</span><button type="button" id="startGameBtn" class="button button-primary button-large">START GAME <span aria-hidden="true">→</span></button></div>
+    </section>
+
+    <section id="gameScreen" class="screen hidden">
+      <div class="game-toolbar">
+        <div><span class="section-index">LIVE MATCH <span class="live-pill"><i></i> ON AIR</span></span><h1 id="gameTitle">Round 01</h1></div>
+        <div class="toolbar-actions"><span id="roundStatus" class="round-status">FACE-OFF</span><button type="button" id="previousRoundBtn" class="button button-quiet">← PREVIOUS</button><button type="button" id="pauseBtn" class="button button-quiet">Ⅱ &nbsp; PAUSE</button></div>
+      </div>
+      <section class="question-banner">
+        <div class="question-meta"><span>QUESTION <b id="questionOrdinal">01</b></span><span id="timerReadout" class="timer-readout hidden">◷ <b id="timerValue">30</b></span></div>
+        <h2 id="currentQuestion">Question text</h2>
+        <div class="banner-bottom"><span>TOP ANSWERS</span><div class="banner-equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="bankReadout">ROUND BANK <b>0</b></span></div>
+      </section>
+      <div id="faceoffPrompt" class="faceoff-prompt">
+        <span class="faceoff-icon">⚡</span><div><b>FACE-OFF</b><span>Choose the team that won the face-off to take control.</span></div><div id="faceoffButtons" class="faceoff-buttons"></div>
+      </div>
+      <div class="game-layout">
+        <section class="board-wrap">
+          <div class="board-heading"><span>ANSWER BOARD</span><span id="answerProgress">0 / 0 REVEALED</span></div>
+          <div id="answerBoard" class="answer-board"></div>
+          <div class="board-controls"><button id="revealAllBtn" type="button" class="button button-quiet">REVEAL ALL</button><button id="strikeBtn" type="button" class="button button-danger">＋ ADD STRIKE <kbd>X</kbd></button><button id="removeStrikeBtn" type="button" class="button button-quiet">− REMOVE STRIKE</button></div>
+        </section>
+        <aside class="score-panel panel">
+          <div class="score-panel-heading"><div><span class="section-index">MATCH SCORE</span><h2>Teams</h2></div><span class="score-icon">✚</span></div>
+          <div id="scoreTeams" class="score-teams"></div>
+          <div class="strike-area"><div class="strike-heading"><span>STRIKES</span><span id="strikeText">0 OF 3</span></div><div id="strikeMarks" class="strike-marks"></div></div>
+          <div class="turn-card"><span class="section-index">CURRENT TURN</span><b id="turnTeam">Waiting for face-off</b><span id="turnHint">Select a team to begin the round</span></div>
+          <div class="score-actions"><button type="button" id="adjustScoreBtn" class="button button-quiet">± ADJUST SCORE</button><button type="button" id="nextRoundBtn" class="button button-primary">NEXT ROUND →</button></div>
+        </aside>
+      </div>
+      <div class="game-bottom"><span><kbd>1–9</kbd> Reveal answer <i>·</i> <kbd>X</kbd> Strike <i>·</i> <kbd>Space</kbd> Pause</span><button type="button" id="resetRoundBtn" class="text-button">Reset round</button><button type="button" id="resetGameBtn" class="text-button">Reset game</button></div>
+    </section>
+
+    <section id="resultsScreen" class="screen hidden">
+      <div class="results-hero"><span class="eyebrow"><span class="eyebrow-line"></span> MATCH COMPLETE</span><div class="winner-symbol">✦</div><h1 id="winnerTitle">A new champion.</h1><p id="winnerSub">The final scores are in.</p></div>
+      <section class="panel results-panel"><div class="panel-heading"><div><span class="section-index">FINAL STANDINGS</span><h2>Scoreboard</h2></div><span class="final-label">FINAL</span></div><div id="finalScores" class="final-scores"></div></section>
+      <div id="fastMoneyEntry" class="results-actions"><button id="startFastMoneyBtn" type="button" class="button button-primary button-large">PLAY FAST MONEY <span>→</span></button></div>
+      <section id="fastMoneyScreen" class="panel fast-money-panel hidden">
+        <div class="panel-heading"><div><span class="section-index">BONUS ROUND / FAST MONEY</span><h2 id="fastMoneyHeading">Fast Money</h2></div><span id="fastMoneyStep" class="final-label">PLAYER 1 / 5</span></div>
+        <p class="panel-intro">Answer each question quickly. The host can match your answer to a board response or enter points manually.</p>
+        <div class="fast-question"><span id="fastQuestionNumber">01</span><h3 id="fastQuestionText"></h3></div>
+        <label class="field fast-answer-field"><span>PLAYER ANSWER</span><input id="fastAnswerInput" type="text" autocomplete="off" placeholder="Type the team's answer"></label>
+        <div class="fast-actions"><label class="field"><span>POINTS (0–100)</span><input id="fastPointsInput" type="number" min="0" max="100" value="0"></label><button id="matchFastAnswerBtn" class="button button-quiet" type="button">MATCH BOARD ANSWER</button><button id="submitFastAnswerBtn" class="button button-primary" type="button">LOCK ANSWER →</button></div>
+        <p id="fastMoneyFeedback" class="fast-feedback" aria-live="polite"></p>
+        <div id="fastMoneyComplete" class="hidden"><h3 id="fastMoneyResult"></h3><button type="button" id="finishFastMoneyBtn" class="button button-primary">BACK TO SCOREBOARD</button></div>
+      </section>
+      <div class="results-footer"><button id="backToSetupBtn" type="button" class="button button-quiet">← BACK TO SETUP</button><button id="playAgainBtn" type="button" class="button button-primary">PLAY AGAIN</button></div>
+    </section>
+  </main>
+
+  <dialog id="questionDialog" class="modal">
+    <form id="questionForm" method="dialog">
+      <div class="modal-head"><div><span class="section-index">QUESTION EDITOR</span><h2 id="questionDialogTitle">Add question</h2></div><button type="button" class="icon-button" id="closeQuestionDialog" aria-label="Close">×</button></div>
+      <label class="field"><span>QUESTION PROMPT</span><textarea id="questionPrompt" rows="2" required maxlength="200" placeholder="e.g. Name a vital sign measured at a checkup"></textarea></label>
+      <div class="answers-title"><span>ANSWERS &amp; POINTS</span><button type="button" id="addAnswerBtn" class="text-button">＋ Add answer</button></div>
+      <div id="answerEditorRows" class="answer-editor-rows"></div>
+      <div class="modal-actions"><button type="button" id="cancelQuestionBtn" class="button button-quiet">CANCEL</button><button type="submit" class="button button-primary">SAVE QUESTION</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirmDialog" class="modal confirm-modal"><form method="dialog"><div class="modal-head"><div><span class="section-index">CONFIRM ACTION</span><h2 id="confirmTitle">Are you sure?</h2></div></div><p id="confirmMessage" class="panel-intro"></p><div class="modal-actions"><button id="confirmCancel" type="button" class="button button-quiet">CANCEL</button><button id="confirmAccept" type="button" class="button button-danger">CONFIRM</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
